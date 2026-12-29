@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>다 같이 뜨겁게</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>다 같이 뜨겁게</h1><p id="say" aria-live="polite"></p>
+  <div id="set">
+    <label for="at">먹을 시각<input id="at" type="time"></label>
+    <label for="fires">화구<select id="fires"><option value="1">1개</option><option value="2">2개</option><option value="3">3개</option><option value="4">4개</option></select></label>
+    <label for="hands">요리하는 사람<select id="hands"><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option></select></label>
+  </div>
+</header>
+<section id="chart"><div id="axis" aria-hidden="true"></div><div id="rows"></div>
+  <p id="key"><i class="hand"></i>손이 가는 일 <i class="fire"></i>불만 쓰는 일 <i class="both"></i>불 앞에서 하는 일 <i class="wait"></i>기다리기</p>
+  <p id="msg" role="status"></p><button type="button" id="free" hidden>옮긴 막대 풀고 다시 짜기</button>
+</section>
+<main>
+  <section><h2>할 일 순서</h2><ol id="todo"></ol></section>
+  <section><h2>요리와 단계</h2><p class="hint">예시의 시간은 어림값입니다. 해 보신 시간으로 고쳐 주십시오.</p><div id="dishes"></div>
+    <div id="acts"><button type="button" id="add">요리 더하기</button><button type="button" id="demo">예시 상차림으로</button></div></section>
+</main>
+<footer><h2>어떻게 짜나요</h2>
+  <p>상에 올릴 시각부터 거꾸로, 손과 화구가 비는 가장 늦은 자리에 단계를 하나씩 놓습니다. 놓는 순서를 수천 가지 바꿔 보며 뜨거운 요리가 식는 시간이 가장 짧은 시간표를 고르고, 같으면 늦게 시작해도 되는 것을 고릅니다.</p>
+  <ul><li>한 사람은 한 번에 손이 가는 일 하나만 합니다. 기다리는 동안 다른 일을 할 수 있다고 봅니다.</li><li>불을 쓰는 단계가 이어지면 끊지 않습니다. 기다리는 단계는 앞 단계에 바로 붙입니다.</li><li>그릇에 담기, 설거지, 냄비와 팬의 개수, 오븐은 셈하지 않습니다. 몇 도까지 식는지도 재지 않고 기다린 시간만 셉니다.</li></ul>
+  <p>적은 값은 이 브라우저에만 저장됩니다.</p></footer>
+<script src="cook.js"></script><script src="app.js"></script>
+</body>
+</html>
